@@ -265,7 +265,7 @@ void NewProfile::on_nextButton_clicked()
             profile->user->setTimeZone(ui->timezoneCombo->itemData(
                                            ui->timezoneCombo->currentIndex()).toString());
             profile->user->setCountry(ui->countryCombo->currentText());
-            profile->user->setDaylightSaving(ui->DSTcheckbox->isChecked());
+            //profile->user->setDaylightSaving(false);
 
             UnitSystem us = US_Metric;
             if (ui->heightCombo->currentIndex() == 1) { us = US_English; };
@@ -420,7 +420,7 @@ void NewProfile::edit(const QString name)
     ui->doctorAddressEdit->setText(profile->doctor->address());
     ui->doctorPatientIDEdit->setText(profile->doctor->patientID());
 
-    ui->DSTcheckbox->setChecked(profile->user->daylightSaving());
+   // ui->DSTcheckbox->setChecked(profile->user->daylightSaving());
     int i = ui->timezoneCombo->findData(profile->user->timeZone());
     ui->timezoneCombo->setCurrentIndex(i);
     i = ui->countryCombo->findText(profile->user->country());
